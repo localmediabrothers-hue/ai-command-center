@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__64fc663a-234a-4fb9-992c-1f1cbb591ba4__generate_image",
+      "mcp__64fc663a-234a-4fb9-992c-1f1cbb591ba4__job_display",
+      "PowerShell(npm install 2>&1)"
+    ]
+  }
+}

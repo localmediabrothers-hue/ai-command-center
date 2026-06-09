@@ -1,0 +1,117 @@
+/* Pixel rendering: keep the generated sprites crisp, never blurred. */
+.sprite-img{
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+  display:block;
+  filter:drop-shadow(0 0 6px rgba(57,255,20,.12));
+}
+.sprite{position:relative;display:inline-block}
+.sprite .shadow{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);
+  width:60%;height:10px;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);border-radius:50%}
+
+/* idle bob + talk wobble animations driven by the engine */
+.anim-idle{animation:bob 2.4s ease-in-out infinite}
+.anim-talk{animation:talk .35s ease-in-out infinite}
+.anim-walk{animation:walk .5s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes talk{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-1.2deg)}}
+@keyframes walk{50%{transform:translateY(-3px)}}
+
+/* ===== MAP SCENE ===== */
+.map{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,1fr);
+  grid-template-rows:repeat(2,1fr) 1.1fr;gap:14px}
+.map-room{border:1px solid var(--line);position:relative;overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,#0d1410 0%,#080c0a 100%);transition:.15s}
+.map-room:hover{transform:translateY(-2px)}
+.map-room .floor{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:18px 18px}
+.map-room .nameplate{position:absolute;top:8px;left:10px;font-size:11px;letter-spacing:1px;
+  font-weight:bold;z-index:5}
+.map-room .status{position:absolute;top:8px;right:10px;font-size:9px;letter-spacing:2px;
+  border:1px solid;padding:1px 6px;z-index:5}
+.map-room .mini{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4}
+.map-room .props{position:absolute;font-size:20px;opacity:.5;filter:drop-shadow(0 0 4px currentColor)}
+.map-room .enter-hint{position:absolute;bottom:8px;right:10px;font-size:9px;color:var(--mute);
+  letter-spacing:2px;opacity:0;transition:.15s}
+.map-room:hover .enter-hint{opacity:1;color:var(--green)}
+.st-run{color:var(--green);border-color:var(--green)}
+.st-idle{color:var(--amber);border-color:var(--amber)}
+.st-off{color:var(--mute);border-color:var(--mute)}
+
+.conf-door{grid-column:1 / -1;border-color:var(--green);
+  background:radial-gradient(ellipse at 50% 120%,#10241b 0%,#080c0a 70%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;cursor:pointer}
+.conf-door:hover{box-shadow:inset 0 0 50px rgba(57,255,20,.1)}
+.conf-door .big{font-size:16px;letter-spacing:5px;color:var(--green);font-weight:bold}
+.conf-door .sub{font-size:11px;color:var(--mute);letter-spacing:2px}
+.conf-door .crew-row{display:flex;gap:6px;margin-top:4px}
+
+/* ===== ROOM SCENE ===== */
+.room-scene{position:absolute;inset:0;display:grid;grid-template-columns:1fr 320px;gap:14px;padding-top:38px}
+.room-stage{border:1px solid var(--line);position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#0e1712 0%,#070b09 100%)}
+.room-stage .floor{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:22px 22px}
+.room-stage .hero{position:absolute;left:50%;bottom:8%;transform:translateX(-50%)}
+.room-stage .prop{position:absolute;font-size:30px;opacity:.6;filter:drop-shadow(0 0 6px currentColor)}
+.room-bubble{position:absolute;top:10%;left:50%;transform:translateX(-50%);max-width:70%;
+  background:rgba(6,12,9,.92);border:1px solid var(--line);padding:8px 12px;font-size:12px;text-align:center}
+.room-side .panel{margin-bottom:14px}
+.room-side .body{padding:12px 14px;font-size:12px}
+.room-side .row{display:flex;justify-content:space-between;margin-bottom:6px;color:var(--mute)}
+.room-side .row b{color:var(--text);font-weight:normal}
+
+/* ===== CONFERENCE SCENE ===== */
+.conf-scene{position:absolute;inset:0;display:grid;grid-template-columns:1.5fr 1fr;gap:16px;padding-top:38px}
+.stage{border:1px solid var(--line);position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#10201a 0%,#0a120e 60%,#070b09 100%);
+  box-shadow:inset 0 0 60px rgba(57,255,20,.05)}
+.stage .label{position:absolute;top:8px;left:12px;font-size:11px;letter-spacing:3px;color:var(--mute);z-index:5}
+.stage .label b{color:var(--green)}
+.holo-table{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);
+  width:46%;height:32%;border:3px solid #1f3a2c;border-radius:50%;
+  background:radial-gradient(ellipse,#0e1c15,#0a140f);
+  box-shadow:0 0 30px rgba(0,0,0,.6),inset 0 0 20px rgba(57,255,20,.06)}
+.holo-table::after{content:"HOLO-TABLE";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:9px;letter-spacing:3px;color:var(--green);opacity:.4}
+.seat{position:absolute;text-align:center}
+.seat .tag{font-size:9px;letter-spacing:1px;margin-top:2px}
+.seat.s1{left:50%;top:12%;transform:translateX(-50%)}
+.seat.s2{left:12%;top:44%}
+.seat.s3{right:12%;top:44%}
+.seat.s4{left:50%;bottom:8%;transform:translateX(-50%)}
+.say{position:absolute;background:#06100b;border:1px solid var(--line);padding:6px 10px;
+  font-size:11px;max-width:46%;line-height:1.35;z-index:8}
+.say::after{content:"";position:absolute;bottom:-7px;left:18px;border:6px solid transparent;border-top-color:var(--line)}
+
+/* transcript */
+.log{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.log h3{font-size:11px;letter-spacing:3px;color:var(--mute);padding:8px 12px;
+  border-bottom:1px solid var(--line);background:var(--panel-2)}
+.log h3 span{float:right;color:var(--green)}
+.feed{padding:10px 12px;overflow:auto;flex:1;font-size:12px;line-height:1.55}
+.msg{margin-bottom:10px}
+.msg .who{font-weight:bold;letter-spacing:1px}
+.msg .t{color:var(--mute);font-size:10px;margin-left:6px}
+.msg .tx{display:block;color:var(--text);opacity:.92}
+.composer{border-top:1px solid var(--line);padding:8px 10px;display:flex;gap:8px}
+.composer input{flex:1;background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+  font-family:inherit;font-size:12px;padding:6px 8px;outline:none}
+.composer input:focus{border-color:var(--green)}
+.composer button{border:1px solid var(--green);color:var(--green);padding:0 12px;letter-spacing:2px;font-size:11px}
+.composer button:disabled{opacity:.4;border-color:var(--mute);color:var(--mute)}
+
+/* ===== XP BAR ===== */
+.xpbar{display:flex;align-items:center;gap:12px}
+.xp-badge{border:1px solid var(--amber);color:var(--amber);padding:3px 9px;font-weight:bold;letter-spacing:2px;
+  box-shadow:0 0 10px rgba(255,176,0,.2);white-space:nowrap}
+.xp-meter{flex:1;height:14px;border:1px solid var(--green-soft);position:relative;background:#08120c}
+.xp-fill{position:absolute;inset:0;background:linear-gradient(90deg,var(--green-soft),var(--green));
+  box-shadow:0 0 10px rgba(57,255,20,.4);transition:width .4s}
+.xp-text{position:absolute;right:6px;top:0;font-size:10px;color:#04130a;font-weight:bold;line-height:14px}
+.xp-rank{color:var(--amber);letter-spacing:2px;font-weight:bold;white-space:nowrap}
+.xp-rank small{display:block;color:var(--mute);font-weight:normal;letter-spacing:1px;font-size:10px}

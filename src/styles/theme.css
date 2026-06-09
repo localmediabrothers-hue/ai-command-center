@@ -1,0 +1,56 @@
+:root{
+  --bg:#070a0d; --panel:#0c1117; --panel-2:#0a0f0c; --line:#1b2a22;
+  --green:#39ff14; --green-soft:#2ec27e; --amber:#ffb000; --cyan:#38e8ff;
+  --purple:#a06bff; --red:#ff4655; --mute:#5a7a64; --text:#cdeccf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%}
+body{
+  background:radial-gradient(ellipse at 50% -10%, #0e1a18 0%, var(--bg) 70%);
+  color:var(--text);
+  font-family:"Cascadia Code","Consolas","SF Mono",monospace;
+  font-size:13px; line-height:1.45;
+  text-shadow:0 0 4px rgba(57,255,20,.22);
+  overflow:hidden;
+}
+/* CRT scanlines + vignette overlay across the whole app */
+#root::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:9000;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.16) 1px,transparent 2px,transparent 3px);
+  mix-blend-mode:multiply;
+}
+#root::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:8999;
+  background:radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(0,0,0,.55) 100%);
+}
+
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--green); box-shadow:0 0 8px var(--green); animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* shell layout */
+.app{height:100%;display:flex;flex-direction:column;padding:14px 18px 18px}
+.scene{flex:1;min-height:0;position:relative}
+
+/* top bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;
+  border:1px solid var(--line);background:var(--panel);padding:10px 16px;margin-bottom:14px}
+.brand{font-weight:bold;letter-spacing:3px;color:var(--green)}
+.brand i{color:var(--amber);font-style:normal}
+.sys{color:var(--mute);letter-spacing:1px;font-size:12px}
+.sys b{color:var(--cyan)}
+.sys .live{color:var(--green)} .sys .sim{color:var(--amber)}
+
+/* generic panel */
+.panel{border:1px solid var(--line);background:var(--panel)}
+.panel > h2{font-size:11px;letter-spacing:3px;color:var(--mute);
+  padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel-2);
+  display:flex;justify-content:space-between;align-items:center}
+
+.back-btn{position:absolute;top:0;left:0;z-index:20;color:var(--mute);
+  border:1px solid var(--line);background:var(--panel);padding:6px 12px;letter-spacing:2px;font-size:11px}
+.back-btn:hover{color:var(--green);border-color:var(--green)}
